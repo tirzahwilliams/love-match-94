@@ -36,9 +36,6 @@
         <button id="btnCrt" class="chip-btn" type="button" title="Toggle 90s CRT Scanlines" aria-pressed="true">
           CRT: ON
         </button>
-        <button id="btnCustomize" class="chip-btn chip-btn--accent" type="button" title="Personalize names & notes">
-          ♥ NAMES
-        </button>
       </div>
     </header>
 
@@ -259,9 +256,6 @@
             <button id="btnRematch" class="arcade-btn arcade-btn--primary arcade-btn--sm" type="button">
               ↻ もう一回
             </button>
-            <button id="btnOpenShare" class="arcade-btn arcade-btn--secondary arcade-btn--sm" type="button">
-              ♥ 設定
-            </button>
           </div>
         </div>
       </div>
@@ -280,42 +274,6 @@
     <span>📲 Save as App: Tap <strong>Share (⬆)</strong> → <strong>Add to Home Screen</strong></span>
     <button id="btnDismissInstall" class="chip-btn" type="button" aria-label="Dismiss">✕</button>
   </aside>
-
-  <!-- Customize Names & Share Link Modal -->
-  <div id="customizeModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="customizeTitle">♥ キャラクター設定 • CUSTOMIZE</h3>
-        <button id="btnCloseCustomize" class="chip-btn" type="button" aria-label="Close">✕</button>
-      </div>
-      <p class="modal-desc">
-        Pre-set for Justin &amp; Tirzah! Edit names or add a custom note anytime and copy your link.
-      </p>
-      <form id="customizeForm" class="modal-form">
-        <label class="field">
-          <span>PLAYER 1 (HIS NAME)</span>
-          <input id="inputTo" type="text" maxlength="20" placeholder="Justin" />
-        </label>
-        <label class="field">
-          <span>OPPONENT (YOUR NAME)</span>
-          <input id="inputFrom" type="text" maxlength="20" placeholder="Tirzah" />
-        </label>
-        <label class="field">
-          <span>BONUS FINAL MESSAGE (OPTIONAL)</span>
-          <input id="inputNote" type="text" maxlength="90" placeholder="e.g. Come collect your prize right now ♥" />
-        </label>
-        <div class="modal-actions">
-          <button type="submit" class="arcade-btn arcade-btn--primary arcade-btn--sm">
-            保存 • SAVE ♥
-          </button>
-          <button type="button" id="btnCopyLink" class="arcade-btn arcade-btn--secondary arcade-btn--sm">
-            COPY LINK
-          </button>
-        </div>
-        <p id="copyFeedback" class="copy-feedback" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
 
   <script src="audio.js"></script>
   <script src="game.js"></script>

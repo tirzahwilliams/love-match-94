@@ -52,14 +52,12 @@
 
     btnAudio: document.getElementById("btnAudio"),
     btnCrt: document.getElementById("btnCrt"),
-    btnCustomize: document.getElementById("btnCustomize"),
     btnStartGame: document.getElementById("btnStartGame"),
     btnNextPoint: document.getElementById("btnNextPoint"),
     btnSwingMobile: document.getElementById("btnSwingMobile"),
     btnYesKiss: document.getElementById("btnYesKiss"),
     btnNoKiss: document.getElementById("btnNoKiss"),
     btnRematch: document.getElementById("btnRematch"),
-    btnOpenShare: document.getElementById("btnOpenShare"),
 
     titlePlayerName: document.getElementById("titlePlayerName"),
     titlePlayerJp: document.getElementById("titlePlayerJp"),
@@ -95,75 +93,17 @@
     voucherTo: document.getElementById("voucherTo"),
     voucherFrom: document.getElementById("voucherFrom"),
     voucherStats: document.getElementById("voucherStats"),
-
-    customizeModal: document.getElementById("customizeModal"),
-    btnCloseCustomize: document.getElementById("btnCloseCustomize"),
-    customizeForm: document.getElementById("customizeForm"),
-    inputTo: document.getElementById("inputTo"),
-    inputFrom: document.getElementById("inputFrom"),
-    inputNote: document.getElementById("inputNote"),
-    btnCopyLink: document.getElementById("btnCopyLink"),
-    copyFeedback: document.getElementById("copyFeedback"),
     petalsLayer: document.getElementById("petalsLayer"),
   };
 
   const ctx = el.canvas.getContext("2d");
   ctx.imageSmoothingEnabled = false;
 
-  /* ---- Personalization Config (Defaults: Justin & Tirzah!) ---- */
+  /* ---- Strictly Justin & Tirzah ---- */
   const config = {
     to: "Justin",
     from: "Tirzah",
-    bonusNote: "",
   };
-
-  function loadConfigFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    config.to = (params.get("to") || "Justin").trim().slice(0, 20) || "Justin";
-    config.from = (params.get("from") || "Tirzah").trim().slice(0, 20) || "Tirzah";
-    config.bonusNote = (params.get("note") || "").trim().slice(0, 90);
-    applyPersonalization();
-  }
-
-  function applyPersonalization() {
-    const pName = config.to.toUpperCase();
-    const oName = config.from.toUpperCase();
-    const isDefaultJustin = config.to.toLowerCase() === "justin";
-    const isDefaultTirzah = config.from.toLowerCase() === "tirzah";
-
-    el.titlePlayerName.textContent = pName;
-    el.titlePlayerJp.textContent = isDefaultJustin ? "ジャスティン" : "プレイヤー1";
-    el.titleOppName.textContent = oName;
-    el.titleOppJp.textContent = isDefaultTirzah ? "ティルザ" : "運命の相手";
-
-    el.hudPlayerName.textContent = pName;
-    el.hudOppName.textContent = oName;
-    el.noteSpeaker.textContent = isDefaultTirzah ? `${oName} • ティルザ` : `FROM ${oName}`;
-
-    el.voucherTo.textContent = isDefaultJustin ? "ジャスティン" : pName;
-    el.voucherFrom.textContent = isDefaultTirzah ? "ティルザ ♥" : `${oName} ♥`;
-
-    if (config.bonusNote) {
-      el.proposalQuestion.innerHTML = `<span class="proposal-jp-main">${escapeHtml(config.bonusNote)}</span><span class="hl-pink proposal-en-kiss">WILL YOU KISS ME? ♥</span>`;
-    } else {
-      const jpName = isDefaultJustin ? "ジャスティン" : escapeHtml(config.to);
-      el.proposalQuestion.innerHTML = `<span class="proposal-jp-main">${jpName}、キスしてくれる？</span><span class="hl-pink proposal-en-kiss">WILL YOU KISS ME? ♥</span>`;
-    }
-
-    el.umpireQuip.textContent = "40 - LOVE ♥";
-
-    el.inputTo.value = config.to;
-    el.inputFrom.value = config.from;
-    el.inputNote.value = config.bonusNote;
-  }
-
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
 
   /* ---- Ambient Falling Sakura / Hearts ---- */
   function spawnAmbientPetals() {
@@ -1432,8 +1372,6 @@
   }
 
   window.addEventListener("keydown", (e) => {
-    if (el.customizeModal.classList.contains("active")) return;
-
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
       state.keys.left = true;
     } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
@@ -1508,64 +1446,6 @@
     el.btnCrt.setAttribute("aria-pressed", String(on));
   });
 
-  function openCustomizeModal() {
-    el.copyFeedback.textContent = "";
-    el.customizeModal.classList.add("active");
-    el.customizeModal.setAttribute("aria-hidden", "false");
-  }
-
-  function closeCustomizeModal() {
-    if (document.activeElement && el.customizeModal.contains(document.activeElement)) {
-      document.activeElement.blur();
-    }
-    el.customizeModal.classList.remove("active");
-    el.customizeModal.setAttribute("aria-hidden", "true");
-  }
-
-  function buildShareUrl() {
-    const url = new URL(window.location.href);
-    url.search = "";
-    if (config.to) url.searchParams.set("to", config.to);
-    if (config.from) url.searchParams.set("from", config.from);
-    if (config.bonusNote) url.searchParams.set("note", config.bonusNote);
-    return url.toString();
-  }
-
-  el.btnCustomize.addEventListener("click", openCustomizeModal);
-  el.btnOpenShare.addEventListener("click", openCustomizeModal);
-  el.btnCloseCustomize.addEventListener("click", closeCustomizeModal);
-  el.customizeModal.addEventListener("click", (e) => {
-    if (e.target === el.customizeModal) closeCustomizeModal();
-  });
-
-  el.customizeForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    config.to = el.inputTo.value.trim().slice(0, 20) || "Justin";
-    config.from = el.inputFrom.value.trim().slice(0, 20) || "Tirzah";
-    config.bonusNote = el.inputNote.value.trim().slice(0, 90);
-    applyPersonalization();
-    const newUrl = buildShareUrl();
-    window.history.replaceState({}, "", newUrl);
-    el.copyFeedback.textContent = "保存しました！SAVED ♥";
-    setTimeout(closeCustomizeModal, 650);
-  });
-
-  el.btnCopyLink.addEventListener("click", async () => {
-    config.to = el.inputTo.value.trim().slice(0, 20) || "Justin";
-    config.from = el.inputFrom.value.trim().slice(0, 20) || "Tirzah";
-    config.bonusNote = el.inputNote.value.trim().slice(0, 90);
-    applyPersonalization();
-    const shareUrl = buildShareUrl();
-    window.history.replaceState({}, "", shareUrl);
-
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      el.copyFeedback.textContent = "リンクをコピーしました！LINK COPIED ♥";
-    } catch {
-      el.copyFeedback.textContent = "URL UPDATED IN ADDRESS BAR ♥";
-    }
-  });
-
   /* ---- Handle Fold / Unfold & Orientation Changes (e.g., iPhone Duo!) ---- */
   function handleViewportChange() {
     if (state.mode === "proposal" && el.btnNoKiss.style.position === "absolute") {
@@ -1591,7 +1471,6 @@
 
   /* ---- Init ---- */
   spawnAmbientPetals();
-  loadConfigFromUrl();
   updateHud();
   loop();
 
