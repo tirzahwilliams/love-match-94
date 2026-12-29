@@ -1572,6 +1572,26 @@
   updateHud();
   loop();
 
+  // Register offline Service Worker for iOS Home Screen App (PWA)
+  if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  // Show subtle iOS Safari "Add to Home Screen" tip only when not yet installed
+  const iosTip = document.getElementById("iosInstallTip");
+  const btnDismissInstall = document.getElementById("btnDismissInstall");
+  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+  if (iosTip && isIos && !isStandalone && !sessionStorage.getItem("lm94_install_dismissed")) {
+    iosTip.hidden = false;
+  }
+  if (btnDismissInstall && iosTip) {
+    btnDismissInstall.addEventListener("click", () => {
+      iosTip.hidden = true;
+      sessionStorage.setItem("lm94_install_dismissed", "1");
+    });
+  }
+
   // Optional direct screen preview mode (e.g. ?preview=proposal or ?preview=victory)
   const previewMode = new URLSearchParams(window.location.search).get("preview");
   if (previewMode === "cutin") {

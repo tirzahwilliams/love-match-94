@@ -1,0 +1,25 @@
+{
+  "name": "LOVE MATCH '94",
+  "short_name": "LOVE MATCH",
+  "description": "1990s anime retro arcade tennis courtship game for Justin & Tirzah",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#130b24",
+  "theme_color": "#130b24",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

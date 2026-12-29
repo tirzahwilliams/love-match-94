@@ -32,6 +32,8 @@ body {
   font-family: var(--font-jp-pixel);
   letter-spacing: 0.4px;
   -webkit-font-smoothing: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
   overflow-x: hidden;
   touch-action: manipulation;
 }
@@ -40,9 +42,11 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14px 10px;
+  gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
   background:
     radial-gradient(circle at 18% 12%, rgba(255, 94, 156, 0.3), transparent 44%),
     radial-gradient(circle at 82% 88%, rgba(78, 242, 232, 0.24), transparent 46%),
@@ -1447,6 +1451,34 @@ body.crt-on .crt-vignette {
   font-family: var(--font-jp-pixel);
   font-size: 14px;
   color: var(--cyan);
+}
+
+/* Subtle iOS Safari Home Screen Install Banner */
+.ios-install-tip {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 530px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(34, 17, 66, 0.92);
+  border: 2px solid var(--pink);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--cream);
+}
+
+.ios-install-tip[hidden] {
+  display: none;
+}
+
+.ios-install-tip strong {
+  color: var(--gold);
 }
 
 @media (max-width: 460px) {

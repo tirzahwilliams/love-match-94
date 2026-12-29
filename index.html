@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ラブ・マッチ '94 — JUSTIN ♥ TIRZAH</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23e5ff4d' stroke='%23180a29' stroke-width='5'/%3E%3Cpath d='M32 45C32 45 17 35 17 26C17 20 22 17 27 19C29 20 32 23 32 23C32 23 35 20 37 19C42 17 47 20 47 26C47 35 32 45 32 45Z' fill='%23ff5e9c'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#130b24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LOVE MATCH" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet" />
@@ -267,6 +274,12 @@
       <span>1994 EDITION</span>
     </footer>
   </main>
+
+  <!-- Subtle iOS Safari "Add to Home Screen" Install Hint (hidden once installed or on desktop) -->
+  <aside id="iosInstallTip" class="ios-install-tip" hidden>
+    <span>📲 Save as App: Tap <strong>Share (⬆)</strong> → <strong>Add to Home Screen</strong></span>
+    <button id="btnDismissInstall" class="chip-btn" type="button" aria-label="Dismiss">✕</button>
+  </aside>
 
   <!-- Customize Names & Share Link Modal -->
   <div id="customizeModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
