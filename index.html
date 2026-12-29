@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ラブ・マッチ '94 — JUSTIN ♥ TIRZAH</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23e5ff4d' stroke='%23180a29' stroke-width='5'/%3E%3Cpath d='M32 45C32 45 17 35 17 26C17 20 22 17 27 19C29 20 32 23 32 23C32 23 35 20 37 19C42 17 47 20 47 26C47 35 32 45 32 45Z' fill='%23ff5e9c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="crt-on">
+  <div class="arcade-bg-grid" aria-hidden="true"></div>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <main class="cabinet-shell" role="application" aria-label="Love Match 94 Justin and Tirzah Retro Anime Tennis Game">
+    <!-- Top Arcade Bezel Bar -->
+    <header class="cabinet-header">
+      <div class="brand-badge">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span class="brand-title">ラブ・マッチ '94</span>
+        <span class="brand-sub">LOVE MATCH</span>
+      </div>
+      <div class="cabinet-controls">
+        <button id="btnAudio" class="chip-btn" type="button" title="Toggle 8-bit Music & SFX" aria-pressed="true">
+          ♪ SFX: ON
+        </button>
+        <button id="btnCrt" class="chip-btn" type="button" title="Toggle 90s CRT Scanlines" aria-pressed="true">
+          CRT: ON
+        </button>
+        <button id="btnCustomize" class="chip-btn chip-btn--accent" type="button" title="Personalize names & notes">
+          ♥ NAMES
+        </button>
+      </div>
+    </header>
+
+    <!-- CRT Screen Viewport -->
+    <section class="crt-screen">
+      <div class="crt-scanlines" aria-hidden="true"></div>
+      <div class="crt-vignette" aria-hidden="true"></div>
+
+      <!-- SCREEN 1: TITLE SCREEN -->
+      <div id="screenTitle" class="screen screen--active">
+        <div class="title-hero">
+          <img
+            src="assets/title-art.svg"
+            alt="1990s anime seaside tennis court at golden hour"
+            class="title-hero__img"
+          />
+          <div class="title-hero__vhs-stamp">1994 OVA</div>
+          <div class="title-hero__jp-vertical" title="To the Court of Love">恋のコートへ</div>
+          <div class="title-hero__gradient"></div>
+          <div class="title-logo-wrap">
+            <h1 class="title-logo">
+              <span class="title-logo__jp">ラブ・マッチ '94</span>
+              <span class="title-logo__top">LOVE MATCH</span>
+              <span class="title-logo__sub">COURTING FOR A KISS ♥</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="title-panel">
+          <div class="versus-strip" aria-label="Justin versus Tirzah anime portraits">
+            <div class="versus-card">
+              <div class="avatar-frame">
+                <img src="assets/portrait-him.svg" alt="Justin 90s anime portrait" class="versus-avatar" />
+                <span class="avatar-tag">1P</span>
+              </div>
+              <span class="versus-name" id="titlePlayerName">JUSTIN</span>
+              <span class="versus-jp" id="titlePlayerJp">ジャスティン</span>
+            </div>
+
+            <div class="versus-heart">♥ VS ♥</div>
+
+            <div class="versus-card">
+              <div class="avatar-frame avatar-frame--pink">
+                <img src="assets/portrait-her.svg" alt="Tirzah 90s anime portrait" class="versus-avatar" />
+                <span class="avatar-tag avatar-tag--pink">♥</span>
+              </div>
+              <span class="versus-name" id="titleOppName">TIRZAH</span>
+              <span class="versus-jp" id="titleOppJp">ティルザ</span>
+            </div>
+          </div>
+
+          <div class="title-actions">
+            <button id="btnStartGame" class="arcade-btn arcade-btn--primary pulse-glow" type="button">
+              ▶ PRESS START • 試合開始 ♥
+            </button>
+          </div>
+
+          <div class="title-controls-hint">
+            <span>← → / DRAG TO MOVE • SPACE / TAP TO SWING</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: ACTIVE GAMEPLAY -->
+      <div id="screenGame" class="screen">
+        <!-- 90s Japanese Arcade Scoreboard HUD -->
+        <div class="scoreboard-hud">
+          <div class="score-cell score-cell--player">
+            <span class="score-label" id="hudPlayerName">JUSTIN</span>
+            <span class="score-value" id="hudPlayerScore">LOVE</span>
+          </div>
+          <div class="score-cell score-cell--center">
+            <span class="score-rally-tag" id="hudRallyTag">第1セット • SET 1 COURTING</span>
+            <div class="heart-meter" id="heartMeter" aria-label="Points won">
+              <span class="heart-pip" data-idx="0">♡</span>
+              <span class="heart-pip" data-idx="1">♡</span>
+              <span class="heart-pip" data-idx="2">♡</span>
+              <span class="heart-pip" data-idx="3">♡</span>
+            </div>
+          </div>
+          <div class="score-cell score-cell--opp">
+            <span class="score-label" id="hudOppName">TIRZAH</span>
+            <span class="score-value" id="hudOppScore">LOVE</span>
+          </div>
+        </div>
+
+        <!-- Pixel-Art Tennis Canvas Stage -->
+        <div class="stage-wrap" id="stageWrap">
+          <canvas id="gameCanvas" width="320" height="390"></canvas>
+
+          <!-- Match Point Anime Speedlines Border Overlay -->
+          <div id="matchPointAura" class="matchpoint-aura" aria-hidden="true"></div>
+
+          <!-- Floating Center Arcade Banner (SERVE!, PERFECT!, LET!) -->
+          <div id="stageBanner" class="stage-banner" aria-live="polite"></div>
+
+          <!-- Tap-to-Serve Helper Bar -->
+          <div id="servePrompt" class="serve-prompt">
+            <span>サーブ準備完了！ • TAP OR SPACE TO SERVE ♥</span>
+          </div>
+
+          <!-- 90s ANIME SPECIAL MOVE CUT-IN OVERLAY -->
+          <div id="animeCutIn" class="anime-cutin" aria-hidden="true">
+            <div class="anime-cutin__speedlines"></div>
+            <div class="anime-cutin__sfx" aria-hidden="true">
+              <span>ドォォン!!</span>
+              <small>BOOM!!</small>
+            </div>
+            <div class="anime-cutin__strip">
+              <img src="assets/cutin-smash.svg" alt="1990s anime Love Smash special cut-in" class="anime-cutin__img" />
+              <div class="anime-cutin__caption">
+                <span class="cutin-kicker">★ 必殺技 • SPECIAL TECHNIQUE ★</span>
+                <span class="cutin-title" id="cutInTitle">恋のスマッシュ!!</span>
+                <span class="anime-sub">[ "COURTSHIP LOVE SMASH!!" ]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 90s ANIME VISUAL-NOVEL / RPG LOVE NOTE DIALOGUE BOX -->
+          <div id="loveNoteModal" class="love-note-overlay" aria-hidden="true">
+            <div class="love-note-card">
+              <div class="love-note-header">
+                <span class="love-note-score" id="noteScoreBadge">15 - LOVE ♥</span>
+                <span class="love-note-speaker" id="noteSpeaker">TIRZAH • ティルザ</span>
+              </div>
+              <div class="love-note-body">
+                <div class="portrait-wrap">
+                  <img src="assets/portrait-her.svg" alt="Tirzah 90s anime winking portrait" class="love-note-portrait" />
+                  <span class="portrait-sfx" id="portraitSfx">キュン♥ SWOON</span>
+                </div>
+                <p class="love-note-text" id="noteText"></p>
+              </div>
+              <div class="love-note-footer">
+                <button id="btnNextPoint" class="arcade-btn arcade-btn--primary arcade-btn--sm" type="button">
+                  次へ • NEXT SERVE ▶
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Bottom Control Strip -->
+        <div class="game-footer-bar">
+          <span id="streakBadge" class="stat-pill">RALLY: 0</span>
+          <button id="btnSwingMobile" class="swing-pad-btn" type="button">
+            ♥ スイング • SWING / SMASH
+          </button>
+          <span id="perfectBadge" class="stat-pill stat-pill--gold">ACES: 0</span>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: MATCH POINT — WILL YOU KISS ME? -->
+      <div id="screenProposal" class="screen">
+        <div class="proposal-art-frame">
+          <img
+            src="assets/kiss-sunset.svg"
+            alt="1990s anime Justin and Tirzah leaning across a tennis net at sunset for a kiss"
+            class="proposal-art__img"
+          />
+          <div class="proposal-art__badge">試合終了 ♥</div>
+          <div class="proposal-art__jp-sfx" aria-hidden="true">ドキドキ…♥</div>
+        </div>
+
+        <div class="proposal-dialogue">
+          <h2 class="proposal-question" id="proposalQuestion">
+            <span class="proposal-jp-main">ジャスティン、キスしてくれる？</span>
+            <span class="hl-pink proposal-en-kiss">WILL YOU KISS ME? ♥</span>
+          </h2>
+          <p class="umpire-quip" id="umpireQuip">40 - LOVE ♥</p>
+
+          <div class="proposal-arena" id="proposalArena">
+            <button id="btnYesKiss" class="arcade-btn arcade-btn--yes pulse-glow" type="button">
+              ♥ YES • KISS ♥
+            </button>
+            <button id="btnNoKiss" class="arcade-btn arcade-btn--no" type="button">
+              ✕ NO
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: VICTORY — OFFICIAL KISS VOUCHER -->
+      <div id="screenVictory" class="screen">
+        <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+        <div class="victory-content">
+          <div class="victory-banner">★ 優勝 • KISS CONFIRMED ♥ ★</div>
+
+          <div class="voucher-ticket">
+            <div class="hanko-seal" aria-hidden="true">愛</div>
+            <div class="voucher-ticket__top">
+              <span class="voucher-serial">NO. 1994-JT</span>
+              <span class="voucher-seal">♥ 恋の引換券 ♥</span>
+            </div>
+            <h2 class="voucher-title">KISS PASS ♥ キス券</h2>
+
+            <div class="voucher-thumb-wrap">
+              <img src="assets/kiss-sunset.svg" alt="Justin and Tirzah sunset tennis kiss illustration" class="voucher-thumb" />
+            </div>
+
+            <div class="voucher-details">
+              <div class="voucher-row">
+                <span class="v-key">勝者</span>
+                <span class="v-val" id="voucherTo">ジャスティン</span>
+              </div>
+              <div class="voucher-row">
+                <span class="v-key">愛を込めて</span>
+                <span class="v-val" id="voucherFrom">ティルザ ♥</span>
+              </div>
+              <div class="voucher-row">
+                <span class="v-key">有効期限</span>
+                <span class="v-val hl-pink">永久有効 • UNLIMITED KISSES ♥</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="victory-actions">
+            <button id="btnRematch" class="arcade-btn arcade-btn--primary arcade-btn--sm" type="button">
+              ↻ もう一回
+            </button>
+            <button id="btnOpenShare" class="arcade-btn arcade-btn--secondary arcade-btn--sm" type="button">
+              ♥ 設定
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Arcade Cabinet Strip -->
+    <footer class="cabinet-footer">
+      <span>1P: JUSTIN</span>
+      <span class="footer-heart">♥ 40 LOVE SPECIAL ♥</span>
+      <span>1994 EDITION</span>
+    </footer>
+  </main>
+
+  <!-- Customize Names & Share Link Modal -->
+  <div id="customizeModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="customizeTitle">♥ キャラクター設定 • CUSTOMIZE</h3>
+        <button id="btnCloseCustomize" class="chip-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">
+        Pre-set for Justin &amp; Tirzah! Edit names or add a custom note anytime and copy your link.
+      </p>
+      <form id="customizeForm" class="modal-form">
+        <label class="field">
+          <span>PLAYER 1 (HIS NAME)</span>
+          <input id="inputTo" type="text" maxlength="20" placeholder="Justin" />
+        </label>
+        <label class="field">
+          <span>OPPONENT (YOUR NAME)</span>
+          <input id="inputFrom" type="text" maxlength="20" placeholder="Tirzah" />
+        </label>
+        <label class="field">
+          <span>BONUS FINAL MESSAGE (OPTIONAL)</span>
+          <input id="inputNote" type="text" maxlength="90" placeholder="e.g. Come collect your prize right now ♥" />
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="arcade-btn arcade-btn--primary arcade-btn--sm">
+            保存 • SAVE ♥
+          </button>
+          <button type="button" id="btnCopyLink" class="arcade-btn arcade-btn--secondary arcade-btn--sm">
+            COPY LINK
+          </button>
+        </div>
+        <p id="copyFeedback" class="copy-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

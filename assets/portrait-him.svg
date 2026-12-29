@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <defs>
+    <linearGradient id="himBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2b64"/>
+      <stop offset="55%" stop-color="#3a5e9c"/>
+      <stop offset="100%" stop-color="#4ef2e8"/>
+    </linearGradient>
+    <linearGradient id="himSkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9c5c3b"/>
+      <stop offset="55%" stop-color="#7c442a"/>
+      <stop offset="100%" stop-color="#562c1a"/>
+    </linearGradient>
+    <radialGradient id="himLens" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff9ec7" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#d62b6b" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#590e35" stop-opacity="0.64"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Retro 90s Arcade Portrait Background -->
+  <rect width="180" height="180" fill="url(#himBg)"/>
+  <g opacity="0.22" fill="#fff7d6">
+    <polygon points="-20,40 200,0 200,16 -20,56"/>
+    <polygon points="-20,130 200,90 200,104 -20,144"/>
+  </g>
+
+  <!-- Broad Shoulders & Denim-Blue 90s Sporty Polo/Tee -->
+  <path d="M 24 180 C 30 144 52 132 90 132 C 128 132 150 144 156 180 Z"
+        fill="#2c4b82" stroke="#140826" stroke-width="3.5"/>
+  <path d="M 62 134 L 90 162 L 118 134" fill="none" stroke="#fff7ec" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="72" y="114" width="36" height="28" rx="8" fill="url(#himSkin)" stroke="#140826" stroke-width="3"/>
+
+  <!-- Signature Chunky Silver Link Chain -->
+  <path d="M 62 142 Q 90 168 118 142" fill="none" stroke="#140826" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M 62 142 Q 90 168 118 142" fill="none" stroke="#dce8f5" stroke-width="4.5" stroke-dasharray="10 5" stroke-linecap="round"/>
+  <path d="M 64 140 Q 90 166 116 140" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="6 9" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <ellipse cx="48" cy="84" rx="7" ry="11" fill="url(#himSkin)" stroke="#140826" stroke-width="3"/>
+  <ellipse cx="132" cy="84" rx="7" ry="11" fill="url(#himSkin)" stroke="#140826" stroke-width="3"/>
+
+  <!-- Face (Rich Warm Brown Skin, Strong Jaw) -->
+  <path d="M 52 66 C 52 40 68 32 90 32 C 112 32 128 40 128 66 C 128 98 114 124 90 126 C 66 124 52 98 52 66 Z"
+        fill="url(#himSkin)" stroke="#140826" stroke-width="3.5"/>
+
+  <!-- Tapered Fade + Textured Short Curls/Twists on Top -->
+  <path d="M 48 64 C 46 42 52 24 68 18 C 82 12 98 12 112 18 C 128 24 134 42 132 64 C 126 52 120 46 90 46 C 60 46 54 52 48 64 Z"
+        fill="#190c1d" stroke="#120616" stroke-width="3"/>
+  <g fill="#190c1d" stroke="#120616" stroke-width="2">
+    <circle cx="64" cy="24" r="7.5"/>
+    <circle cx="77" cy="18" r="8"/>
+    <circle cx="90" cy="16" r="8.5"/>
+    <circle cx="103" cy="18" r="8"/>
+    <circle cx="116" cy="24" r="7.5"/>
+  </g>
+  <path d="M 70 15 Q 90 10 110 16" fill="none" stroke="#6a4861" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Subtle Short Beard/Jaw Stubble -->
+  <path d="M 58 98 C 64 118 76 125 90 125 C 104 125 116 118 122 98 C 114 114 102 120 90 120 C 78 120 66 114 58 98 Z"
+        fill="#1a0b1a" opacity="0.32"/>
+
+  <!-- Brows -->
+  <path d="M 60 66 Q 71 61 81 66" fill="none" stroke="#140826" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 99 66 Q 109 61 120 66" fill="none" stroke="#140826" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Warm Confident Eyes Behind Round Shades -->
+  <ellipse cx="71" cy="79" rx="5" ry="4.5" fill="#180a1c"/>
+  <circle cx="69.5" cy="77.5" r="1.6" fill="#ffffff"/>
+  <ellipse cx="109" cy="79" rx="5" ry="4.5" fill="#180a1c"/>
+  <circle cx="107.5" cy="77.5" r="1.6" fill="#ffffff"/>
+
+  <!-- ICONIC ROUND ROSE-TINTED WIRE-FRAME GLASSES -->
+  <g>
+    <circle cx="71" cy="79" r="16" fill="url(#himLens)" stroke="#ffe085" stroke-width="2.4"/>
+    <circle cx="109" cy="79" r="16" fill="url(#himLens)" stroke="#ffe085" stroke-width="2.4"/>
+    <path d="M 87 79 Q 90 76 93 79" fill="none" stroke="#ffe085" stroke-width="2.4"/>
+    <line x1="55" y1="78" x2="48" y2="79" stroke="#ffe085" stroke-width="2.2"/>
+    <line x1="125" y1="78" x2="132" y2="79" stroke="#ffe085" stroke-width="2.2"/>
+    <!-- Anime Lens Shine -->
+    <path d="M 62 70 L 69 66 M 60 76 L 72 69" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+    <path d="M 100 70 L 107 66 M 98 76 L 110 69" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Nose -->
+  <path d="M 84 91 Q 90 96 96 91" fill="none" stroke="#452012" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- SIGNATURE NEAT MUSTACHE -->
+  <path d="M 72 101 C 80 95 100 95 108 101 C 103 105 95 103 90 102 C 85 103 77 105 72 101 Z"
+        fill="#160a18" stroke="#100512" stroke-width="1.2"/>
+
+  <!-- Big Bright Confident Smile -->
+  <path d="M 76 106 Q 90 118 104 106 Z" fill="#fffaf4" stroke="#3c181d" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Sparkle -->
+  <path d="M 152 24 L 154 32 L 162 34 L 154 36 L 152 44 L 150 36 L 142 34 L 150 32 Z" fill="#fff9d6"/>
+</svg>

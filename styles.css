@@ -1,0 +1,1458 @@
+:root {
+  --bg-deep: #130b24;
+  --bg-cabinet: #22133d;
+  --bg-screen: #180d2e;
+  --pink: #ff5e9c;
+  --pink-light: #ff9ec7;
+  --gold: #ffd94a;
+  --peach: #ff9f68;
+  --cyan: #4ef2e8;
+  --green-court: #28a96b;
+  --cream: #fff6e8;
+  --ink: #120821;
+  --crimson: #e0285a;
+  --font-jp-pixel: "DotGothic16", "Hiragino Kaku Gothic ProN", "Yu Gothic", monospace;
+  --font-anime: "Dela Gothic One", "DotGothic16", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-arcade: "Press Start 2P", "DotGothic16", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--font-jp-pixel);
+  letter-spacing: 0.4px;
+  -webkit-font-smoothing: none;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 94, 156, 0.3), transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(78, 242, 232, 0.24), transparent 46%),
+    linear-gradient(180deg, #1d103a 0%, #110822 55%, #1e1033 100%);
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* 90s Retro Synthwave & Manga Screentone Grid */
+.arcade-bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 139, 192, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78, 242, 232, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floating Sakura Petals & Anime Sparkles */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  font-size: 14px;
+  opacity: 0.78;
+  color: var(--pink-light);
+  text-shadow: 0 0 8px rgba(255, 94, 156, 0.78);
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(65px, 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Arcade Cabinet Frame */
+.cabinet-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 530px;
+  background: linear-gradient(180deg, #2d1754 0%, #1e1038 100%);
+  border: 4px solid #583194;
+  box-shadow:
+    0 0 0 4px #120821,
+    0 0 40px rgba(255, 94, 156, 0.28),
+    0 20px 45px rgba(0, 0, 0, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cabinet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 4px 2px;
+  flex-wrap: wrap;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 8px var(--pink);
+  animation: blinkRec 1.2s steps(2, start) infinite;
+}
+
+@keyframes blinkRec {
+  50% { opacity: 0.25; }
+}
+
+.brand-title {
+  font-family: var(--font-anime);
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #b8215f, 3px 3px 0 var(--ink);
+}
+
+.brand-sub {
+  font-family: var(--font-arcade);
+  font-size: 7px;
+  color: var(--ink);
+  background: var(--cyan);
+  padding: 2px 5px;
+  border: 1px solid var(--ink);
+}
+
+.cabinet-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  color: var(--cream);
+  background: #351d60;
+  border: 2px solid #6b43a8;
+  padding: 3px 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ink);
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.chip-btn:hover {
+  background: #47287d;
+}
+
+.chip-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.chip-btn--accent {
+  background: #5b1d4c;
+  border-color: var(--pink);
+  color: var(--pink-light);
+}
+
+.chip-btn--accent:hover {
+  background: #772562;
+}
+
+/* CRT Screen */
+.crt-screen {
+  position: relative;
+  width: 100%;
+  background: var(--bg-screen);
+  border: 4px solid #120821;
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.72),
+    0 0 0 2px #5d3899;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 565px;
+  display: flex;
+  flex-direction: column;
+}
+
+.crt-scanlines,
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.25s ease;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(10, 4, 24, 0.2) 3px,
+    rgba(10, 4, 24, 0.2) 4px
+  );
+  opacity: 0;
+}
+
+.crt-vignette {
+  background: radial-gradient(circle at center, transparent 62%, rgba(8, 3, 18, 0.45) 100%);
+  opacity: 0;
+}
+
+body.crt-on .crt-scanlines,
+body.crt-on .crt-vignette {
+  opacity: 1;
+}
+
+/* Screens */
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  position: relative;
+}
+
+.screen--active {
+  display: flex;
+  animation: screenFadeIn 0.35s ease;
+}
+
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: scale(0.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= SCREEN 1: TITLE ================= */
+.title-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.8;
+  overflow: hidden;
+  border-bottom: 4px solid var(--pink);
+  background: #23113f;
+}
+
+.title-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.15) contrast(1.05);
+  animation: slowPan 14s ease-in-out infinite alternate;
+}
+
+@keyframes slowPan {
+  from { transform: scale(1.02) translateY(0); }
+  to { transform: scale(1.07) translateY(-4px); }
+}
+
+.title-hero__vhs-stamp {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(18, 8, 33, 0.9);
+  background: rgba(18, 8, 33, 0.56);
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  z-index: 3;
+}
+
+/* Classic 1990s Anime Vertical Episode Title Strip */
+.title-hero__jp-vertical {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-anime);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--cream);
+  background: rgba(217, 45, 114, 0.84);
+  border: 2px solid var(--gold);
+  padding: 6px 4px;
+  box-shadow: 3px 3px 0 var(--ink);
+  text-shadow: 1px 1px 0 var(--ink);
+  z-index: 3;
+}
+
+.title-hero__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 13, 46, 0.08) 0%,
+    rgba(24, 13, 46, 0.28) 46%,
+    rgba(24, 13, 46, 0.94) 100%
+  );
+}
+
+.title-logo-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  padding: 0 12px;
+  z-index: 2;
+}
+
+.title-kicker {
+  margin: 0 0 2px;
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 var(--ink);
+  letter-spacing: 1px;
+}
+
+/* Classic 1990s VHS Anime Yellow English Fansub Style */
+.anime-sub {
+  margin: 0 0 3px;
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: #ffe854;
+  text-shadow:
+    -1.5px -1.5px 0 #120821,
+    1.5px -1.5px 0 #120821,
+    -1.5px 1.5px 0 #120821,
+    1.5px 1.5px 0 #120821,
+    0 2px 4px rgba(0, 0, 0, 0.85);
+  letter-spacing: 0.4px;
+}
+
+.anime-sub--sm {
+  font-size: 12px;
+}
+
+.title-logo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.title-logo__jp {
+  font-family: var(--font-anime);
+  font-size: 15px;
+  color: #ffeef6;
+  text-shadow: 2px 2px 0 #c92b6c, 3px 3px 0 var(--ink);
+  letter-spacing: 3px;
+}
+
+.title-logo__top {
+  font-family: var(--font-anime);
+  font-size: clamp(28px, 7.5vw, 39px);
+  line-height: 1;
+  color: var(--gold);
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-shadow:
+    3px 3px 0 #d92d72,
+    6px 6px 0 var(--ink),
+    0 0 22px rgba(255, 217, 74, 0.58);
+  letter-spacing: 2px;
+  transform: skewX(-6deg);
+}
+
+.title-logo__sub {
+  margin-top: 4px;
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--cream);
+  background: linear-gradient(90deg, #c92667, #ff5e9c, #c92667);
+  padding: 3px 12px;
+  border: 2px solid var(--gold);
+  box-shadow: 3px 3px 0 var(--ink);
+  letter-spacing: 0.8px;
+}
+
+.title-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 18px 16px 14px;
+  text-align: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #1b0f35 0%, #140929 100%);
+}
+
+/* Versus Anime Portraits Strip */
+.versus-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.versus-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.avatar-frame {
+  position: relative;
+  border: 3px solid var(--gold);
+  outline: 2px solid var(--cyan);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.avatar-frame--pink {
+  outline-color: var(--pink);
+}
+
+.versus-avatar {
+  width: 82px;
+  height: 82px;
+  display: block;
+  object-fit: cover;
+}
+
+.avatar-tag {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  font-family: var(--font-arcade);
+  font-size: 7px;
+  color: var(--ink);
+  background: var(--cyan);
+  border: 2px solid var(--ink);
+  padding: 2px 4px;
+}
+
+.avatar-tag--pink {
+  background: var(--pink-light);
+}
+
+.versus-name {
+  font-family: var(--font-anime);
+  font-size: 13px;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--ink);
+  letter-spacing: 1px;
+}
+
+.versus-jp {
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  color: var(--cyan);
+  margin-top: -2px;
+}
+
+.versus-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.versus-sfx {
+  font-family: var(--font-anime);
+  font-size: 11px;
+  color: var(--gold);
+  transform: rotate(-6deg);
+  text-shadow: 2px 2px 0 #b8215f;
+}
+
+.versus-sub-en {
+  font-family: var(--font-jp-pixel);
+  font-size: 10px;
+  color: #ffe854;
+  text-shadow: 1px 1px 0 var(--ink);
+  margin-top: -2px;
+}
+
+.versus-heart {
+  font-family: var(--font-anime);
+  font-size: 16px;
+  color: var(--pink-light);
+  text-shadow: 2px 2px 0 var(--ink);
+  animation: pulseHeart 1.2s ease-in-out infinite;
+}
+
+.versus-ep {
+  font-family: var(--font-jp-pixel);
+  font-size: 11px;
+  color: #d6c2f0;
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); color: var(--gold); }
+}
+
+.title-tagline {
+  margin: 0;
+  font-family: var(--font-jp-pixel);
+  font-size: 16px;
+  line-height: 1.35;
+  color: #f4e8ff;
+  max-width: 430px;
+}
+
+.hl-gold { color: var(--gold); }
+.hl-pink { color: var(--pink-light); }
+
+.title-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.title-controls-hint {
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  line-height: 1.35;
+  color: #bfa9de;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Chunky Retro Japanese Arcade Buttons */
+.arcade-btn {
+  font-family: var(--font-anime);
+  font-size: 14px;
+  line-height: 1.25;
+  letter-spacing: 0.8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  border: 3px solid var(--cream);
+  color: var(--cream);
+  text-shadow: 2px 2px 0 rgba(18, 8, 33, 0.9);
+  box-shadow:
+    0 5px 0 var(--ink),
+    inset 0 3px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.arcade-btn:hover {
+  filter: brightness(1.08);
+}
+
+.arcade-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.arcade-btn--primary {
+  background: linear-gradient(180deg, #ff6fa8 0%, #d92d72 100%);
+  border-color: var(--gold);
+}
+
+.arcade-btn--secondary {
+  background: linear-gradient(180deg, #3c7be0 0%, #244ea3 100%);
+  border-color: var(--cyan);
+}
+
+.arcade-btn--yes {
+  background: linear-gradient(180deg, #ff6fa8 0%, #e02870 100%);
+  border-color: var(--gold);
+  font-size: 14px;
+  padding: 12px 18px;
+  z-index: 3;
+}
+
+.arcade-btn--no {
+  background: linear-gradient(180deg, #534473 0%, #33274d 100%);
+  border-color: #9e8ec2;
+  font-size: 12px;
+  padding: 10px 15px;
+  z-index: 4;
+}
+
+.arcade-btn--sm {
+  font-size: 12px;
+  padding: 9px 14px;
+}
+
+.pulse-glow {
+  animation: pulseGlow 1.7s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 5px 0 var(--ink),
+      0 0 14px rgba(255, 94, 156, 0.55),
+      inset 0 3px 0 rgba(255, 255, 255, 0.32);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 var(--ink),
+      0 0 28px rgba(255, 217, 74, 0.85),
+      inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* ================= SCREEN 2: GAMEPLAY ================= */
+.scoreboard-hud {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #120822;
+  border-bottom: 3px solid #593399;
+  padding: 7px 10px;
+  gap: 8px;
+}
+
+.score-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.score-cell--player { align-items: flex-start; }
+.score-cell--center { align-items: center; text-align: center; }
+.score-cell--opp { align-items: flex-end; text-align: right; }
+
+.score-label {
+  font-family: var(--font-anime);
+  font-size: 11px;
+  color: #d0bef2;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-value {
+  font-family: var(--font-arcade);
+  font-size: 12px;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #3f1154;
+}
+
+.score-cell--opp .score-value {
+  color: var(--pink-light);
+}
+
+.score-rally-tag {
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 0.5px;
+}
+
+.heart-meter {
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.heart-pip {
+  color: #9e81c9;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.heart-pip.filled {
+  color: var(--pink);
+  text-shadow: 0 0 9px var(--pink);
+  transform: scale(1.2);
+}
+
+.stage-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a0f33;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  max-height: 465px;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+/* Dramatic 90s Anime Match-Point Speedlines Border Aura */
+.matchpoint-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  box-shadow: inset 0 0 38px rgba(255, 94, 156, 0.72), inset 0 0 12px rgba(255, 217, 74, 0.8);
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 217, 74, 0.14) 0deg 2deg,
+      transparent 2deg 9deg
+    );
+  mask-image: radial-gradient(circle at center, transparent 58%, black 100%);
+  -webkit-mask-image: radial-gradient(circle at center, transparent 58%, black 100%);
+}
+
+.matchpoint-aura.active {
+  opacity: 1;
+  animation: auraPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes auraPulse {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+.stage-banner {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8) skewX(-5deg);
+  padding: 8px 16px;
+  font-family: var(--font-anime);
+  font-size: 15px;
+  text-align: center;
+  color: var(--gold);
+  background: rgba(18, 8, 33, 0.9);
+  border: 3px solid var(--pink);
+  box-shadow: 5px 5px 0 var(--ink);
+  text-shadow: 2px 2px 0 #9e154c;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.2, 1.3, 0.4, 1);
+  z-index: 12;
+  max-width: 92%;
+  line-height: 1.4;
+}
+
+.stage-banner.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) skewX(-5deg);
+}
+
+.serve-prompt {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(18, 8, 33, 0.88);
+  border: 2px solid var(--gold);
+  padding: 5px 12px;
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--gold);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  animation: blinkSoft 1s ease-in-out infinite;
+  display: none;
+}
+
+.serve-prompt.visible {
+  display: block;
+}
+
+@keyframes blinkSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+
+/* 1990s ANIME SPECIAL MOVE CUT-IN */
+.anime-cutin {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 6, 32, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.anime-cutin.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.anime-cutin__speedlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -18deg,
+    rgba(255, 94, 156, 0.28) 0px,
+    rgba(255, 94, 156, 0.28) 6px,
+    transparent 6px,
+    transparent 18px,
+    rgba(255, 217, 74, 0.24) 18px,
+    rgba(255, 217, 74, 0.24) 22px,
+    transparent 22px,
+    transparent 38px
+  );
+  animation: speedSlide 0.22s linear infinite;
+}
+
+@keyframes speedSlide {
+  from { background-position: 0 0; }
+  to { background-position: 80px 0; }
+}
+
+.anime-cutin__sfx {
+  position: absolute;
+  top: 20px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-anime);
+  font-size: 24px;
+  color: var(--gold);
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-shadow: 4px 4px 0 #c92667;
+  transform: rotate(-10deg);
+  z-index: 27;
+}
+
+.anime-cutin__sfx small {
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  -webkit-text-stroke: 0;
+  color: #ffe854;
+  text-shadow: 2px 2px 0 var(--ink);
+  margin-top: -3px;
+}
+
+.anime-cutin__strip {
+  position: relative;
+  width: 100%;
+  height: 206px;
+  border-top: 5px solid var(--gold);
+  border-bottom: 5px solid var(--gold);
+  box-shadow: 0 0 36px rgba(255, 94, 156, 0.9);
+  overflow: hidden;
+  transform: translateX(-110%) skewY(-3deg);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 26;
+}
+
+.anime-cutin.active .anime-cutin__strip {
+  transform: translateX(0) skewY(-3deg);
+}
+
+.anime-cutin__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.anime-cutin__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, rgba(18, 8, 33, 0.94), rgba(217, 45, 114, 0.85), rgba(18, 8, 33, 0.75));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cutin-kicker {
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.cutin-title {
+  font-family: var(--font-anime);
+  font-size: 16px;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 #8f1448, 4px 4px 0 var(--ink);
+}
+
+/* 90s ANIME VISUAL NOVEL / RPG LOVE NOTE DIALOGUE BOX */
+.love-note-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  background: rgba(14, 6, 28, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.love-note-overlay.active {
+  display: flex;
+  animation: screenFadeIn 0.22s ease;
+}
+
+.love-note-card {
+  width: 100%;
+  max-width: 435px;
+  background: linear-gradient(180deg, #25134a 0%, #170b30 100%);
+  border: 4px solid var(--cream);
+  outline: 3px solid var(--pink);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.love-note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px dashed rgba(255, 158, 199, 0.5);
+  padding-bottom: 6px;
+}
+
+.love-note-score {
+  font-family: var(--font-anime);
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.love-note-speaker {
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--pink-light);
+}
+
+.love-note-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.portrait-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.love-note-portrait {
+  width: 82px;
+  height: 82px;
+  border: 3px solid var(--gold);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: block;
+}
+
+.portrait-sfx {
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  font-family: var(--font-anime);
+  font-size: 11px;
+  color: var(--gold);
+  background: #c92667;
+  border: 2px solid var(--cream);
+  padding: 1px 5px;
+  transform: rotate(-8deg);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.love-note-text {
+  margin: 0;
+  font-family: var(--font-jp-pixel);
+  font-size: 18px;
+  line-height: 1.42;
+  color: var(--cream);
+  min-height: 86px;
+  flex: 1;
+}
+
+.love-note-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Bottom Control Bar */
+.game-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #120822;
+  border-top: 3px solid #593399;
+}
+
+.stat-pill {
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--cyan);
+  background: #231242;
+  border: 2px solid #4c2d80;
+  padding: 4px 8px;
+}
+
+.stat-pill--gold {
+  color: var(--gold);
+}
+
+.swing-pad-btn {
+  flex: 1;
+  font-family: var(--font-anime);
+  font-size: 12px;
+  padding: 7px 10px;
+  background: linear-gradient(180deg, #ff6fa8 0%, #c92667 100%);
+  color: var(--cream);
+  border: 2px solid var(--gold);
+  box-shadow: 0 3px 0 var(--ink);
+  text-shadow: 1px 1px 0 var(--ink);
+  cursor: pointer;
+}
+
+.swing-pad-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ================= SCREEN 3: PROPOSAL ================= */
+.proposal-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  border-bottom: 4px solid var(--gold);
+  background: #24103a;
+}
+
+.proposal-art__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: slowPan 12s ease-in-out infinite alternate;
+}
+
+.proposal-art__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--gold);
+  background: rgba(18, 8, 33, 0.86);
+  border: 2px solid var(--pink);
+  padding: 4px 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.proposal-art__jp-sfx {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-anime);
+  font-size: 15px;
+  color: var(--pink-light);
+  text-shadow: 2px 2px 0 var(--ink), 0 0 10px rgba(255, 94, 156, 0.8);
+  transform: rotate(-6deg);
+}
+
+.proposal-art__fansub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  padding: 2px 10px;
+  background: linear-gradient(90deg, transparent, rgba(14, 6, 28, 0.72) 20%, rgba(14, 6, 28, 0.72) 80%, transparent);
+  margin: 0;
+}
+
+.proposal-dialogue {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  text-align: center;
+  padding: 18px 16px 16px;
+  gap: 10px;
+  background: linear-gradient(180deg, #21103f 0%, #15092b 100%);
+}
+
+.proposal-question {
+  margin: 0;
+  font-weight: normal;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.proposal-jp-main {
+  font-family: var(--font-anime);
+  font-size: 20px;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 #a31b53, 4px 4px 0 var(--ink);
+}
+
+.proposal-en-kiss {
+  font-family: var(--font-anime);
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #c92667, 3px 3px 0 var(--ink);
+}
+
+.umpire-quip {
+  margin: 0;
+  font-family: var(--font-jp-pixel);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--gold);
+  min-height: 24px;
+}
+
+.proposal-arena {
+  position: relative;
+  width: 100%;
+  min-height: 118px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 8px;
+}
+
+/* ================= SCREEN 4: VICTORY VOUCHER ================= */
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.victory-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px 15px;
+  gap: 10px;
+  background: radial-gradient(circle at top, rgba(255, 94, 156, 0.25), transparent 60%);
+}
+
+.victory-banner {
+  font-family: var(--font-anime);
+  font-size: 13px;
+  color: var(--gold);
+  text-align: center;
+  text-shadow: 2px 2px 0 #8a1647;
+  line-height: 1.4;
+}
+
+.voucher-ticket {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #29154f 0%, #1a0c35 100%);
+  border: 3px dashed var(--gold);
+  outline: 3px solid var(--pink);
+  padding: 12px 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Japanese Hanko Love Stamp */
+.hanko-seal {
+  position: absolute;
+  top: 26px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #ff477e;
+  color: #ff477e;
+  background: rgba(255, 71, 126, 0.16);
+  font-family: var(--font-anime);
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-14deg);
+  box-shadow: 0 0 10px rgba(255, 71, 126, 0.35);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hanko-seal small {
+  font-family: var(--font-arcade);
+  font-size: 5px;
+  color: #ff8ab0;
+  margin-top: 1px;
+}
+
+.voucher-ticket__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  color: var(--cyan);
+}
+
+.voucher-seal {
+  color: var(--pink-light);
+}
+
+.voucher-title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-anime);
+  font-size: 18px;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #b8215f;
+}
+
+.voucher-subtitle {
+  margin: -5px 0 2px;
+  text-align: center;
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  color: var(--pink-light);
+}
+
+.voucher-thumb-wrap {
+  width: 100%;
+  height: 156px;
+  overflow: hidden;
+  border: 2px solid var(--cream);
+}
+
+.voucher-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.voucher-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 3px;
+}
+
+.voucher-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-jp-pixel);
+  font-size: 14px;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.18);
+  padding-bottom: 3px;
+}
+
+.v-key {
+  color: #bda8e3;
+  flex-shrink: 0;
+}
+
+.v-val {
+  color: var(--cream);
+  text-align: right;
+  word-break: break-word;
+}
+
+.victory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Footer */
+.cabinet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-jp-pixel);
+  font-size: 12px;
+  color: #a993cf;
+  padding: 1px 4px;
+}
+
+.footer-heart {
+  color: var(--pink-light);
+}
+
+/* ================= MODAL ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 4, 22, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.active {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 430px;
+  background: #211142;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 0 4px var(--ink), 0 18px 40px rgba(0, 0, 0, 0.75);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-family: var(--font-anime);
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.modal-desc {
+  margin: 0;
+  font-family: var(--font-jp-pixel);
+  font-size: 15px;
+  line-height: 1.35;
+  color: #e6d7ff;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field span {
+  font-family: var(--font-jp-pixel);
+  font-size: 13px;
+  color: var(--pink-light);
+}
+
+.field input {
+  font-family: var(--font-jp-pixel);
+  font-size: 17px;
+  padding: 7px 10px;
+  background: #14082b;
+  color: var(--cream);
+  border: 2px solid #6b43a8;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--cyan);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.copy-feedback {
+  margin: 0;
+  min-height: 18px;
+  font-family: var(--font-jp-pixel);
+  font-size: 14px;
+  color: var(--cyan);
+}
+
+@media (max-width: 460px) {
+  body { padding: 8px 6px; }
+  .cabinet-shell { padding: 7px; }
+  .arcade-btn { font-size: 12px; padding: 11px 14px; }
+  .proposal-question { font-size: 19px; }
+  .love-note-text { font-size: 16px; }
+}

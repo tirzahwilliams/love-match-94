@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <!-- 90s Anime Sunset Gouache Sky -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221754"/>
+      <stop offset="28%" stop-color="#5d2d7e"/>
+      <stop offset="56%" stop-color="#d64d84"/>
+      <stop offset="78%" stop-color="#ff8f70"/>
+      <stop offset="100%" stop-color="#ffe58f"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="50%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#fffce0" stop-opacity="1"/>
+      <stop offset="24%" stop-color="#ffe07d" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#ff7a93" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff5e9c" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9982"/>
+      <stop offset="30%" stop-color="#6c4d9e"/>
+      <stop offset="100%" stop-color="#262863"/>
+    </linearGradient>
+
+    <linearGradient id="courtApron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c65359"/>
+      <stop offset="100%" stop-color="#7f2b42"/>
+    </linearGradient>
+
+    <linearGradient id="courtGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#239e74"/>
+      <stop offset="55%" stop-color="#1d7d63"/>
+      <stop offset="100%" stop-color="#135449"/>
+    </linearGradient>
+
+    <linearGradient id="racketFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5e6"/>
+      <stop offset="50%" stop-color="#ff5e9c"/>
+      <stop offset="100%" stop-color="#a81d57"/>
+    </linearGradient>
+
+    <radialGradient id="ballGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffc2"/>
+      <stop offset="45%" stop-color="#e7ff4d"/>
+      <stop offset="85%" stop-color="#a8d823"/>
+      <stop offset="100%" stop-color="#6a9914"/>
+    </radialGradient>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="netMesh" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#fff7ec" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+
+    <pattern id="racketStrings" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#fff7eb" stroke-width="1.2" stroke-opacity="0.72"/>
+    </pattern>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="500" fill="url(#skyGrad)"/>
+
+  <!-- Twinkling Twilight Stars in Upper Sky -->
+  <g fill="#fff8d6" opacity="0.85">
+    <circle cx="92" cy="48" r="2"/>
+    <circle cx="165" cy="76" r="1.5"/>
+    <circle cx="242" cy="36" r="2.2"/>
+    <circle cx="578" cy="44" r="2"/>
+    <circle cx="662" cy="70" r="1.7"/>
+    <circle cx="725" cy="42" r="2.3"/>
+    <circle cx="468" cy="30" r="1.5"/>
+  </g>
+
+  <!-- 90s Anime Hand-Painted Cumulus Clouds (Left) -->
+  <g>
+    <path d="M -20 220 C 10 175 55 170 80 185 C 95 140 155 130 190 162 C 225 148 272 168 282 200 C 308 195 335 210 342 232 L -20 232 Z" fill="#6b3b7c" opacity="0.55"/>
+    <path d="M -15 215 C 12 162 62 155 88 175 C 108 122 175 112 208 152 C 242 138 282 160 290 192 C 312 190 330 205 336 226 L -15 226 Z" fill="#ffb09c"/>
+    <path d="M 8 188 C 35 156 76 158 92 175 C 114 128 170 120 202 154 C 232 145 262 162 270 182 C 242 175 215 178 198 188 C 168 172 125 172 102 192 C 74 180 35 182 8 188 Z" fill="#fff1d6" opacity="0.85"/>
+  </g>
+
+  <!-- 90s Anime Hand-Painted Cumulus Clouds (Right) -->
+  <g>
+    <path d="M 470 228 C 482 192 522 184 548 196 C 572 142 645 128 688 164 C 722 146 778 156 815 196 L 815 236 L 470 236 Z" fill="#6b3b7c" opacity="0.55"/>
+    <path d="M 480 222 C 494 186 530 178 556 192 C 584 134 654 120 694 158 C 726 142 778 154 815 192 L 815 228 L 480 228 Z" fill="#ffad9b"/>
+    <path d="M 556 192 C 586 138 650 128 690 162 C 724 148 768 158 798 186 C 756 176 720 178 692 190 C 655 168 604 170 556 192 Z" fill="#fff2d9" opacity="0.85"/>
+  </g>
+
+  <!-- Setting Sun & Halation -->
+  <circle cx="400" cy="240" r="170" fill="url(#sunGlow)"/>
+  <circle cx="400" cy="246" r="54" fill="#fff8cf"/>
+
+  <!-- Shimmering Seaside Ocean Horizon -->
+  <rect x="0" y="248" width="800" height="54" fill="url(#seaGrad)"/>
+  <!-- Sun Reflection Stripes on Ocean -->
+  <g fill="#ffe899" opacity="0.82">
+    <rect x="348" y="253" width="104" height="4" rx="2"/>
+    <rect x="364" y="261" width="74" height="3.5" rx="2"/>
+    <rect x="336" y="269" width="128" height="3" rx="1.5"/>
+    <rect x="372" y="277" width="58" height="2.8" rx="1.4"/>
+    <rect x="355" y="285" width="90" height="2.5" rx="1.2"/>
+  </g>
+
+  <!-- Distant Coastal Fence & Palm Silhouettes -->
+  <g fill="#2b1644">
+    <rect x="0" y="294" width="800" height="8"/>
+    <path d="M 48 298 Q 62 246 76 205 L 86 208 Q 74 252 64 298 Z"/>
+    <path d="M 80 208 C 52 195 25 204 8 220 C 32 214 58 214 78 214 Z"/>
+    <path d="M 82 206 C 60 182 32 178 14 186 C 38 188 60 194 79 210 Z"/>
+    <path d="M 84 208 C 108 188 136 190 156 206 C 132 202 108 202 86 213 Z"/>
+    <path d="M 84 211 C 110 206 135 218 148 234 C 125 224 104 218 84 216 Z"/>
+
+    <path d="M 744 298 Q 730 248 716 210 L 706 213 Q 720 254 728 298 Z"/>
+    <path d="M 712 212 C 742 198 768 204 792 222 C 765 214 738 214 714 218 Z"/>
+    <path d="M 710 212 C 682 192 652 194 634 210 C 660 206 684 206 708 216 Z"/>
+    <path d="M 710 208 C 728 184 756 178 780 188 C 756 188 734 196 713 212 Z"/>
+  </g>
+
+  <!-- Perspective Tennis Court Terracotta Apron -->
+  <rect x="0" y="302" width="800" height="198" fill="url(#courtApron)"/>
+
+  <!-- Perspective Emerald Grass/Hard Court -->
+  <polygon points="165,310 635,310 755,500 45,500" fill="url(#courtGreen)"/>
+
+  <!-- Crisp White Court Lines -->
+  <g stroke="#fff8ee" stroke-width="4" fill="none" stroke-linejoin="round">
+    <polygon points="165,310 635,310 755,500 45,500"/>
+    <!-- Singles Sidelines -->
+    <line x1="222" y1="310" x2="128" y2="500"/>
+    <line x1="578" y1="310" x2="672" y2="500"/>
+    <!-- Service Line -->
+    <line x1="176" y1="402" x2="624" y2="402"/>
+    <!-- Center Service Line -->
+    <line x1="400" y1="310" x2="400" y2="402"/>
+    <!-- Center Mark -->
+    <line x1="400" y1="484" x2="400" y2="500"/>
+  </g>
+
+  <!-- Tennis Net Across Mid-Court -->
+  <g>
+    <!-- Net Shadow -->
+    <polygon points="140,350 660,350 668,360 132,360" fill="#0d292a" opacity="0.38"/>
+    <!-- Net Mesh -->
+    <rect x="136" y="302" width="528" height="46" fill="url(#netMesh)"/>
+    <!-- Net Top Tape -->
+    <rect x="134" y="299" width="532" height="7" fill="#fffaf2" stroke="#22113d" stroke-width="2"/>
+    <!-- Center Strap -->
+    <rect x="396" y="305" width="8" height="43" fill="#fffaf2" opacity="0.9"/>
+    <!-- Net Posts -->
+    <rect x="128" y="294" width="10" height="58" rx="2" fill="#2d174f" stroke="#fff8ee" stroke-width="2"/>
+    <rect x="662" y="294" width="10" height="58" rx="2" fill="#2d174f" stroke="#fff8ee" stroke-width="2"/>
+  </g>
+
+  <!-- Foreground Vintage Cel-Shaded Tennis Racket (Resting Left-Center) -->
+  <g transform="translate(265, 420) rotate(-24)">
+    <!-- Drop Shadow -->
+    <ellipse cx="10" cy="36" rx="92" ry="30" fill="#140826" opacity="0.38"/>
+    <!-- Handle -->
+    <rect x="-152" y="-9" width="88" height="18" rx="4" fill="#fff5e6" stroke="#1b0d33" stroke-width="4"/>
+    <!-- Grip Wrap Stripes -->
+    <g stroke="#d9387a" stroke-width="3">
+      <line x1="-138" y1="-8" x2="-130" y2="8"/>
+      <line x1="-122" y1="-8" x2="-114" y2="8"/>
+      <line x1="-106" y1="-8" x2="-98" y2="8"/>
+      <line x1="-90" y1="-8" x2="-82" y2="8"/>
+    </g>
+    <!-- Butt Cap -->
+    <rect x="-158" y="-11" width="12" height="22" rx="3" fill="#ffd94a" stroke="#1b0d33" stroke-width="3"/>
+    <!-- Throat V -->
+    <path d="M -66 -7 L -16 -24 L -16 24 L -66 7 Z" fill="none" stroke="#1b0d33" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M -66 -7 L -16 -24 L -16 24 L -66 7 Z" fill="none" stroke="url(#racketFrame)" stroke-width="5" stroke-linejoin="round"/>
+    <!-- String Bed -->
+    <ellipse cx="44" cy="0" rx="68" ry="48" fill="url(#racketStrings)"/>
+    <!-- Cute Subtle Heart Stencil on Strings -->
+    <path d="M 44 16 C 44 16 22 2 22 -10 C 22 -19 30 -24 38 -20 C 41 -18 44 -14 44 -14 C 44 -14 47 -18 50 -20 C 58 -24 66 -19 66 -10 C 66 2 44 16 44 16 Z" fill="#ff5e9c" opacity="0.72"/>
+    <!-- Racket Rim -->
+    <ellipse cx="44" cy="0" rx="68" ry="48" fill="none" stroke="#1b0d33" stroke-width="12"/>
+    <ellipse cx="44" cy="0" rx="68" ry="48" fill="none" stroke="url(#racketFrame)" stroke-width="7"/>
+    <!-- Specular Cel Highlight -->
+    <path d="M 5 -39 A 64 44 0 0 1 82 -34" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  </g>
+
+  <!-- Glowing Neon Tennis Ball (Right Foreground) -->
+  <g transform="translate(550, 428)">
+    <!-- Shadow -->
+    <ellipse cx="6" cy="28" rx="34" ry="11" fill="#140826" opacity="0.45"/>
+    <!-- Glow Aura -->
+    <circle cx="0" cy="0" r="42" fill="#ffe866" opacity="0.22" filter="url(#softGlow)"/>
+    <!-- Ball Body -->
+    <circle cx="0" cy="0" r="28" fill="url(#ballGrad)" stroke="#1b0d33" stroke-width="4"/>
+    <!-- Classic Tennis Ball White Curved Seams -->
+    <path d="M -21 -16 C -6 -8 -6 8 -21 16" fill="none" stroke="#fffef5" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 21 -16 C 6 -8 6 8 21 16" fill="none" stroke="#fffef5" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Cel Highlight -->
+    <ellipse cx="-8" cy="-12" rx="7" ry="4" transform="rotate(-25 -8 -12)" fill="#ffffff" opacity="0.85"/>
+  </g>
+
+  <!-- 90s Shojo Anime Four-Point Sparkles & Floating Heart Bokeh -->
+  <g filter="url(#softGlow)">
+    <!-- 4-point Stars -->
+    <path d="M 150 110 L 154 124 L 168 128 L 154 132 L 150 146 L 146 132 L 132 128 L 146 124 Z" fill="#fff9d6"/>
+    <path d="M 642 104 L 645 115 L 656 118 L 645 121 L 642 132 L 639 121 L 628 118 L 639 115 Z" fill="#fff9d6"/>
+    <path d="M 594 388 L 597 397 L 606 400 L 597 403 L 594 412 L 591 403 L 582 400 L 591 397 Z" fill="#ffe873"/>
+    <path d="M 358 340 L 360 347 L 367 349 L 360 351 L 358 358 L 356 351 L 349 349 L 356 347 Z" fill="#fff"/>
+    <!-- Soft Heart Bokeh -->
+    <path d="M 488 188 C 488 188 474 178 474 170 C 474 164 479 161 484 163 C 486 164 488 167 488 167 C 488 167 490 164 492 163 C 497 161 502 164 502 170 C 502 178 488 188 488 188 Z" fill="#ff9ec7" opacity="0.72"/>
+    <path d="M 304 162 C 304 162 293 154 293 148 C 293 144 297 141 301 143 C 303 144 304 146 304 146 C 304 146 305 144 307 143 C 311 141 315 144 315 148 C 315 154 304 162 304 162 Z" fill="#ffd94a" opacity="0.65"/>
+  </g>
+
+  <!-- Drifting Sakura Petals -->
+  <g fill="#ffb7d5" stroke="#ff6ba9" stroke-width="1">
+    <path d="M 118 265 C 126 256 136 259 134 268 C 132 274 123 274 118 265 Z" transform="rotate(-18 126 266)"/>
+    <path d="M 220 330 C 228 322 238 325 236 334 C 234 340 225 340 220 330 Z" transform="rotate(24 228 332)"/>
+    <path d="M 455 280 C 463 272 473 275 471 284 C 469 290 460 290 455 280 Z" transform="rotate(-30 463 282)"/>
+    <path d="M 658 344 C 666 336 676 339 674 348 C 672 354 663 354 658 344 Z" transform="rotate(14 666 346)"/>
+    <path d="M 342 212 C 349 205 358 208 356 215 C 354 221 346 220 342 212 Z" transform="rotate(42 350 212)"/>
+  </g>
+
+  <!-- Subtle 90s OVA Lens Flare Circles -->
+  <g opacity="0.22" fill="#ffe6f2">
+    <circle cx="468" cy="296" r="18"/>
+    <circle cx="516" cy="336" r="10"/>
+    <circle cx="322" cy="186" r="13"/>
+  </g>
+</svg>
