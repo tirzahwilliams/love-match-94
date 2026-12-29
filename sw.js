@@ -1,4 +1,4 @@
-const CACHE_NAME = "love-match-94-v1";
+const CACHE_NAME = "love-match-94-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

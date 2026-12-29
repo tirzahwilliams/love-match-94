@@ -1566,6 +1566,29 @@
     }
   });
 
+  /* ---- Handle Fold / Unfold & Orientation Changes (e.g., iPhone Duo!) ---- */
+  function handleViewportChange() {
+    if (state.mode === "proposal" && el.btnNoKiss.style.position === "absolute") {
+      // Keep dodging NO button safely inside resized arena bounds
+      const arenaRect = el.proposalArena.getBoundingClientRect();
+      const btnW = el.btnNoKiss.offsetWidth || 96;
+      const btnH = el.btnNoKiss.offsetHeight || 42;
+      const curL = parseFloat(el.btnNoKiss.style.left) || 0;
+      const curT = parseFloat(el.btnNoKiss.style.top) || 0;
+      el.btnNoKiss.style.left = `${Math.max(6, Math.min(curL, Math.max(10, arenaRect.width - btnW - 12)))}px`;
+      el.btnNoKiss.style.top = `${Math.max(4, Math.min(curT, Math.max(8, arenaRect.height - btnH - 8)))}px`;
+    }
+    if (state.mode === "victory") {
+      startVictoryConfetti();
+    }
+  }
+
+  window.addEventListener("resize", handleViewportChange);
+  window.addEventListener("orientationchange", handleViewportChange);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", handleViewportChange);
+  }
+
   /* ---- Init ---- */
   spawnAmbientPetals();
   loadConfigFromUrl();
